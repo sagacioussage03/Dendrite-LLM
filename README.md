@@ -116,10 +116,11 @@ Loaded by `backend/config.py` (pydantic-settings). Defaults shown:
 ### Frontend — `frontend/.env`
 
 ```
-VITE_API_BASE_URL=http://<phone-ip-or-hostname>:8001
+# Optional override, normally left unset
+# VITE_API_BASE_URL=http://<host>:8001
 ```
 
-If unset, the client falls back to `http://localhost:8001`, which only works when the browser runs on the phone itself. Because the browser (not the phone) makes this request, the value must be an address your **browser's device** can reach. See the [server README](../Termux-Server-Document/README.md#-network--ip-addresses) for how to stop it going stale.
+By default the client calls `http://<host in the browser's address bar>:8001`, so it works from the LAN IP, the Tailscale IP or `localhost` without any configuration and survives IP changes. Set `VITE_API_BASE_URL` only if the API runs on a different machine.
 
 > ⚠️ `backend/.env` is tracked by git (the `.env` ignore line is commented out in `.gitignore`). Do not put real secrets in it, or re-enable the ignore and untrack the file.
 
